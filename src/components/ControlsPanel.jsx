@@ -33,3 +33,19 @@ export default function ControlsPanel({
         </label>
         <div className="grid grid-cols-3 gap-2">
           {difficulties.map((level) => (
+            <button
+              key={level}
+              type="button"
+              disabled={isVisualizing}
+              onClick={() => onDifficultyChange(level)}
+              className={`py-2 px-3 rounded-lg text-sm font-medium capitalize transition ${
+                difficulty === level
+                  ? 'bg-indigo-600 text-white shadow-sm'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              } disabled:opacity-50`}
+            >
+              {level}
+            </button>
+          ))}
+        </div>
+      </div>
