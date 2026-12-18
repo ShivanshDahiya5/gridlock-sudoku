@@ -24,3 +24,12 @@ export default function ControlsPanel({
   isSolved,
 }) {
   const difficulties = ['easy', 'medium', 'hard'];
+
+  return (
+    <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-5">
+      <div>
+        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+          Difficulty
+        </label>
+        <div className="grid grid-cols-3 gap-2">
+          {difficulties.map((level) => (
