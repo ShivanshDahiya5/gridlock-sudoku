@@ -60,3 +60,12 @@ export default function ControlsPanel({
           <PlusCircle className="w-4 h-4" />
           New
         </button>
+        <button
+          type="button"
+          disabled={isVisualizing}
+          onClick={onResetBoard}
+          className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-slate-100 text-slate-700 text-sm font-medium hover:bg-slate-200 transition disabled:opacity-50"
+        >
+          <RotateCcw className="w-4 h-4" />
+          Reset
+        </button>
