@@ -38,11 +38,10 @@ export default function ControlsPanel({
               type="button"
               disabled={isVisualizing}
               onClick={() => onDifficultyChange(level)}
-              className={`py-2 px-3 rounded-lg text-sm font-medium capitalize transition ${
-                difficulty === level
+              className={`py-2 px-3 rounded-lg text-sm font-medium capitalize transition ${difficulty === level
                   ? 'bg-indigo-600 text-white shadow-sm'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-              } disabled:opacity-50`}
+                } disabled:opacity-50`}
             >
               {level}
             </button>
@@ -127,3 +126,26 @@ export default function ControlsPanel({
               className="w-4 h-4 accent-indigo-600 rounded cursor-pointer"
             />
           </label>
+
+          {visualizeEnabled && (
+            <div className="space-y-1">
+              <div className="flex justify-between text-xs text-slate-500">
+                <span>Speed</span>
+                <span>{speed}ms delay</span>
+              </div>
+              <input
+                type="range"
+                min="5"
+                max="150"
+                step="5"
+                value={speed}
+                onChange={(e) => onSpeedChange(Number(e.target.value))}
+                className="w-full accent-indigo-600 cursor-pointer"
+              />
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
