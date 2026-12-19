@@ -91,3 +91,13 @@ export default function ControlsPanel({
             <Lightbulb className="w-4 h-4" />
             Hint
           </button>
+
+          {isVisualizing ? (
+            <button
+              type="button"
+              onClick={onStopVisualize}
+              className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-red-600 text-white text-sm font-semibold hover:bg-red-700 transition"
+            >
+              <Square className="w-4 h-4" />
+              Stop
+            </button>
