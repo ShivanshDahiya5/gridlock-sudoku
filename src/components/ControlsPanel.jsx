@@ -49,3 +49,14 @@ export default function ControlsPanel({
           ))}
         </div>
       </div>
+
+      <div className="grid grid-cols-3 gap-2">
+        <button
+          type="button"
+          disabled={isVisualizing}
+          onClick={onNewGame}
+          className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 transition disabled:opacity-50"
+        >
+          <PlusCircle className="w-4 h-4" />
+          New
+        </button>
