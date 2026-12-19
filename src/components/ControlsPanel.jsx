@@ -113,3 +113,17 @@ export default function ControlsPanel({
             </button>
           )}
         </div>
+
+        <div className="bg-slate-50 rounded-lg p-3 space-y-2.5 border border-slate-200/70">
+          <label className="flex items-center justify-between cursor-pointer">
+            <span className="text-sm font-medium text-slate-700">
+              Visualize Solving
+            </span>
+            <input
+              type="checkbox"
+              checked={visualizeEnabled}
+              disabled={isVisualizing}
+              onChange={(e) => onToggleVisualize(e.target.checked)}
+              className="w-4 h-4 accent-indigo-600 rounded cursor-pointer"
+            />
+          </label>
