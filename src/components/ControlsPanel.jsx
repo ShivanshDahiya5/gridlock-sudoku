@@ -101,3 +101,15 @@ export default function ControlsPanel({
               <Square className="w-4 h-4" />
               Stop
             </button>
+          ) : (
+            <button
+              type="button"
+              disabled={isSolved}
+              onClick={onAutoSolve}
+              className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition disabled:opacity-50"
+            >
+              <Play className="w-4 h-4" />
+              Auto-Solve
+            </button>
+          )}
+        </div>
