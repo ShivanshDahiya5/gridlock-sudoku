@@ -36,3 +36,16 @@ export default function SudokuGrid({
           const isConflict = conflicts.has(`${r}-${c}`);
           const isActiveVisualizer =
             activeCell?.row === r && activeCell?.col === c;
+
+          const borderRight =
+            c === 2 || c === 5
+              ? 'border-r-2 border-r-slate-800'
+              : c < 8
+              ? 'border-r border-r-slate-200'
+              : '';
+          const borderBottom =
+            r === 2 || r === 5
+              ? 'border-b-2 border-b-slate-800'
+              : r < 8
+              ? 'border-b border-b-slate-200'
+              : '';
