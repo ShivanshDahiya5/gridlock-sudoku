@@ -41,14 +41,14 @@ export default function SudokuGrid({
             c === 2 || c === 5
               ? 'border-r-2 border-r-slate-800'
               : c < 8
-              ? 'border-r border-r-slate-200'
-              : '';
+                ? 'border-r border-r-slate-200'
+                : '';
           const borderBottom =
             r === 2 || r === 5
               ? 'border-b-2 border-b-slate-800'
               : r < 8
-              ? 'border-b border-b-slate-200'
-              : '';
+                ? 'border-b border-b-slate-200'
+                : '';
 
           let bgClass = 'bg-white';
           if (isConflict) {
@@ -77,12 +77,10 @@ export default function SudokuGrid({
               key={`${r}-${c}`}
               type="button"
               onClick={() => onSelectCell(r, c)}
-              className={`relative flex items-center justify-center text-lg sm:text-2xl transition-colors duration-75 focus:outline-none ${borderRight} ${borderBottom} ${bgClass} ${textClass} ${
-                isSelected ? 'ring-2 ring-inset ring-indigo-500 z-10' : ''
-              }`}
-              aria-label={`Row ${r + 1} Column ${c + 1}${
-                val !== EMPTY_CELL ? `, value ${val}` : ', empty'
-              }`}
+              className={`relative flex items-center justify-center text-lg sm:text-2xl transition-colors duration-75 focus:outline-none ${borderRight} ${borderBottom} ${bgClass} ${textClass} ${isSelected ? 'ring-2 ring-inset ring-indigo-500 z-10' : ''
+                }`}
+              aria-label={`Row ${r + 1} Column ${c + 1}${val !== EMPTY_CELL ? `, value ${val}` : ', empty'
+                }`}
             >
               {val !== EMPTY_CELL ? val : ''}
             </button>
