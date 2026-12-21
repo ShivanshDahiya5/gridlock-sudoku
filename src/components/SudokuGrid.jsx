@@ -64,3 +64,10 @@ export default function SudokuGrid({
           } else if (isInitial) {
             bgClass = 'bg-slate-50/80';
           }
+
+          let textClass = 'text-indigo-600 font-medium';
+          if (isConflict) {
+            textClass = 'text-red-600 font-semibold';
+          } else if (isInitial) {
+            textClass = 'text-slate-900 font-bold';
+          }
