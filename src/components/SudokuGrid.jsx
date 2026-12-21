@@ -49,3 +49,18 @@ export default function SudokuGrid({
               : r < 8
               ? 'border-b border-b-slate-200'
               : '';
+
+          let bgClass = 'bg-white';
+          if (isConflict) {
+            bgClass = 'bg-red-100';
+          } else if (isActiveVisualizer) {
+            bgClass = 'bg-amber-100';
+          } else if (isSelected) {
+            bgClass = 'bg-indigo-100';
+          } else if (isSameNumber) {
+            bgClass = 'bg-indigo-200/70';
+          } else if (isSameRowOrCol || isSameBox) {
+            bgClass = 'bg-indigo-50/70';
+          } else if (isInitial) {
+            bgClass = 'bg-slate-50/80';
+          }
