@@ -71,3 +71,10 @@ export default function SudokuGrid({
           } else if (isInitial) {
             textClass = 'text-slate-900 font-bold';
           }
+
+          return (
+            <button
+              key={`${r}-${c}`}
+              type="button"
+              onClick={() => onSelectCell(r, c)}
+              className={`relative flex items-center justify-center text-lg sm:text-2xl transition-colors duration-75 focus:outline-none ${borderRight} ${borderBottom} ${bgClass} ${textClass} ${
