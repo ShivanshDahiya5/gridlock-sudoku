@@ -78,3 +78,17 @@ export default function SudokuGrid({
               type="button"
               onClick={() => onSelectCell(r, c)}
               className={`relative flex items-center justify-center text-lg sm:text-2xl transition-colors duration-75 focus:outline-none ${borderRight} ${borderBottom} ${bgClass} ${textClass} ${
+                isSelected ? 'ring-2 ring-inset ring-indigo-500 z-10' : ''
+              }`}
+              aria-label={`Row ${r + 1} Column ${c + 1}${
+                val !== EMPTY_CELL ? `, value ${val}` : ', empty'
+              }`}
+            >
+              {val !== EMPTY_CELL ? val : ''}
+            </button>
+          );
+        })
+      )}
+    </div>
+  );
+}
