@@ -77,3 +77,17 @@ export function isBoardCompleteAndValid(board) {
 export function getHint(currentBoard, initialBoard) {
   const working = cloneBoard(currentBoard);
   let solved = getConflicts(working).size === 0 && solveBoard(working);
+
+  if (!solved && initialBoard) {
+    const fallback = cloneBoard(initialBoard);
+    if (solveBoard(fallback)) {
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          if (currentBoard[r][c] !== fallback[r][c]) {
+            return { row: r, col: c, value: fallback[r][c] };
+          }
+        }
+      }
+    }
+    return null;
+  }
