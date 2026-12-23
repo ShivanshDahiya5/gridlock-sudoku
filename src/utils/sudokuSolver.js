@@ -26,3 +26,23 @@ export function isValid(board, row, col, num) {
 
   return true;
 }
+
+export function solveBoard(board) {
+  for (let row = 0; row < 9; row++) {
+    for (let col = 0; col < 9; col++) {
+      if (board[row][col] === EMPTY_CELL) {
+        for (let num = 1; num <= 9; num++) {
+          if (isValid(board, row, col, num)) {
+            board[row][col] = num;
+            if (solveBoard(board)) {
+              return true;
+            }
+            board[row][col] = EMPTY_CELL;
+          }
+        }
+        return false;
+      }
+    }
+  }
+  return true;
+}
