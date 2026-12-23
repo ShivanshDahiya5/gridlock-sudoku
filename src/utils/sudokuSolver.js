@@ -91,3 +91,10 @@ export function getHint(currentBoard, initialBoard) {
     }
     return null;
   }
+
+  if (!solved) return null;
+
+  const candidates = [];
+  for (let r = 0; r < 9; r++) {
+    for (let c = 0; c < 9; c++) {
+      if (currentBoard[r][c] === EMPTY_CELL) {
