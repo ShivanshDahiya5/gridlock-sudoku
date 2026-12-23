@@ -73,3 +73,7 @@ export function isBoardCompleteAndValid(board) {
   }
   return true;
 }
+
+export function getHint(currentBoard, initialBoard) {
+  const working = cloneBoard(currentBoard);
+  let solved = getConflicts(working).size === 0 && solveBoard(working);
