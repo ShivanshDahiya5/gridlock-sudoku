@@ -98,3 +98,11 @@ export function getHint(currentBoard, initialBoard) {
   for (let r = 0; r < 9; r++) {
     for (let c = 0; c < 9; c++) {
       if (currentBoard[r][c] === EMPTY_CELL) {
+        candidates.push({ row: r, col: c, value: working[r][c] });
+      }
+    }
+  }
+
+  if (candidates.length === 0) return null;
+  return candidates[Math.floor(Math.random() * candidates.length)];
+}
