@@ -25,3 +25,14 @@ export default function App() {
   const [selectedCell, setSelectedCell] = useState({ row: 0, col: 0 });
   const [mistakes, setMistakes] = useState(0);
   const [visualizeEnabled, setVisualizeEnabled] = useState(true);
+  const [speed, setSpeed] = useState(25);
+  const [isVisualizing, setIsVisualizing] = useState(false);
+  const [activeCell, setActiveCell] = useState(null);
+  const [statusMessage, setStatusMessage] = useState('');
+
+  const cancelRef = useRef(false);
+  const speedRef = useRef(speed);
+  speedRef.current = speed;
+
+  const conflicts = useMemo(() => getConflicts(board), [board]);
+  const isSolved = useMemo(() => isBoardCompleteAndValid(board), [board]);
