@@ -69,3 +69,15 @@ export default function App() {
     setActiveCell(null);
     setStatusMessage('');
   };
+
+  const handleClearAll = () => {
+    cancelRef.current = true;
+    const empty = createEmptyBoard();
+    setInitialBoard(cloneBoard(empty));
+    setBoard(cloneBoard(empty));
+    setSelectedCell({ row: 0, col: 0 });
+    setMistakes(0);
+    setIsVisualizing(false);
+    setActiveCell(null);
+    setStatusMessage('Custom mode: enter your own puzzle and click Auto-Solve.');
+  };
