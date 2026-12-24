@@ -81,3 +81,9 @@ export default function App() {
     setActiveCell(null);
     setStatusMessage('Custom mode: enter your own puzzle and click Auto-Solve.');
   };
+
+  const updateCell = useCallback(
+    (value) => {
+      if (!selectedCell || isVisualizing || isSolved) return;
+      const { row, col } = selectedCell;
+      if (initialBoard[row][col] !== EMPTY_CELL) return;
