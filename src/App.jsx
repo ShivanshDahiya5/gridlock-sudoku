@@ -60,3 +60,12 @@ export default function App() {
     setPuzzleIndex(nextIndex);
     loadPuzzle(difficulty, nextIndex);
   };
+
+  const handleResetBoard = () => {
+    cancelRef.current = true;
+    setBoard(cloneBoard(initialBoard));
+    setMistakes(0);
+    setIsVisualizing(false);
+    setActiveCell(null);
+    setStatusMessage('');
+  };
