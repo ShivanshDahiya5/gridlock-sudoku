@@ -181,3 +181,9 @@ export const PUZZLES = {
     ],
   ],
 };
+
+export function getPresetPuzzle(difficulty, index = 0) {
+  const list = PUZZLES[difficulty] || PUZZLES.easy;
+  const puzzle = list[index % list.length];
+  return cloneBoard(puzzle);
+}
