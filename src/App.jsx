@@ -36,3 +36,15 @@ export default function App() {
 
   const conflicts = useMemo(() => getConflicts(board), [board]);
   const isSolved = useMemo(() => isBoardCompleteAndValid(board), [board]);
+
+  const loadPuzzle = useCallback((level, index) => {
+    cancelRef.current = true;
+    const nextPuzzle = getPresetPuzzle(level, index);
+    setInitialBoard(cloneBoard(nextPuzzle));
+    setBoard(cloneBoard(nextPuzzle));
+    setSelectedCell({ row: 0, col: 0 });
+    setMistakes(0);
+    setIsVisualizing(false);
+    setActiveCell(null);
+    setStatusMessage('');
+  }, []);
