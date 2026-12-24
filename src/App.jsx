@@ -48,3 +48,15 @@ export default function App() {
     setActiveCell(null);
     setStatusMessage('');
   }, []);
+
+  const handleDifficultyChange = (level) => {
+    setDifficulty(level);
+    setPuzzleIndex(0);
+    loadPuzzle(level, 0);
+  };
+
+  const handleNewGame = () => {
+    const nextIndex = puzzleIndex + 1;
+    setPuzzleIndex(nextIndex);
+    loadPuzzle(difficulty, nextIndex);
+  };
