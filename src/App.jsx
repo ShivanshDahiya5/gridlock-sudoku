@@ -14,3 +14,14 @@ import {
   getHint,
   getPresetPuzzle,
 } from './utils/sudokuSolver';
+
+export default function App() {
+  const [difficulty, setDifficulty] = useState('easy');
+  const [puzzleIndex, setPuzzleIndex] = useState(0);
+  const [initialBoard, setInitialBoard] = useState(() =>
+    getPresetPuzzle('easy', 0)
+  );
+  const [board, setBoard] = useState(() => getPresetPuzzle('easy', 0));
+  const [selectedCell, setSelectedCell] = useState({ row: 0, col: 0 });
+  const [mistakes, setMistakes] = useState(0);
+  const [visualizeEnabled, setVisualizeEnabled] = useState(true);
