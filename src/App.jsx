@@ -87,3 +87,18 @@ export default function App() {
       if (!selectedCell || isVisualizing || isSolved) return;
       const { row, col } = selectedCell;
       if (initialBoard[row][col] !== EMPTY_CELL) return;
+
+      setBoard((prev) => {
+        if (prev[row][col] === value) return prev;
+        const next = cloneBoard(prev);
+        next[row][col] = value;
+
+        if (value !== EMPTY_CELL && !isValid(next, row, col, value)) {
+          setMistakes((m) => m + 1);
+        }
+        return next;
+      });
+      setStatusMessage('');
+    },
+    [selectedCell, initialBoard, isVisualizing, isSolved]
+  );
