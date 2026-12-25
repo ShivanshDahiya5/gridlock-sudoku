@@ -160,3 +160,21 @@ export default function App() {
                 setActiveCell({ row: r, col: c });
                 setBoard(cloneBoard(grid));
                 await sleep(speedRef.current);
+
+                if (await solveVisual(grid)) {
+                  return true;
+                }
+
+                if (cancelRef.current) return false;
+                grid[r][c] = EMPTY_CELL;
+                setActiveCell({ row: r, col: c });
+                setBoard(cloneBoard(grid));
+                await sleep(speedRef.current);
+              }
+            }
+            return false;
+          }
+        }
+      }
+      return true;
+    }
