@@ -102,3 +102,11 @@ export default function App() {
     },
     [selectedCell, initialBoard, isVisualizing, isSolved]
   );
+
+  const handleHint = () => {
+    if (isVisualizing || isSolved) return;
+    const hint = getHint(board, initialBoard);
+    if (!hint) {
+      setStatusMessage('No valid solution found for the current board.');
+      return;
+    }
