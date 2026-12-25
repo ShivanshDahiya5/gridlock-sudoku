@@ -127,3 +127,14 @@ export default function App() {
       setStatusMessage('Please fix conflicting red cells before auto-solving.');
       return;
     }
+
+    if (!visualizeEnabled) {
+      const working = cloneBoard(board);
+      if (solveBoard(working)) {
+        setBoard(working);
+        setStatusMessage('');
+      } else {
+        setStatusMessage('No valid solution exists for this board.');
+      }
+      return;
+    }
