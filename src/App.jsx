@@ -119,3 +119,11 @@ export default function App() {
     setSelectedCell({ row: hint.row, col: hint.col });
     setStatusMessage('');
   };
+
+  const handleAutoSolve = async () => {
+    if (isVisualizing || isSolved) return;
+
+    if (conflicts.size > 0) {
+      setStatusMessage('Please fix conflicting red cells before auto-solving.');
+      return;
+    }
