@@ -138,3 +138,14 @@ export default function App() {
       }
       return;
     }
+
+    cancelRef.current = false;
+    setIsVisualizing(true);
+    setStatusMessage('');
+
+    const working = cloneBoard(board);
+
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    async function solveVisual(grid) {
+      if (cancelRef.current) return false;
