@@ -110,3 +110,12 @@ export default function App() {
       setStatusMessage('No valid solution found for the current board.');
       return;
     }
+
+    setBoard((prev) => {
+      const next = cloneBoard(prev);
+      next[hint.row][hint.col] = hint.value;
+      return next;
+    });
+    setSelectedCell({ row: hint.row, col: hint.col });
+    setStatusMessage('');
+  };
