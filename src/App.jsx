@@ -149,3 +149,14 @@ export default function App() {
 
     async function solveVisual(grid) {
       if (cancelRef.current) return false;
+
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          if (grid[r][c] === EMPTY_CELL) {
+            for (let num = 1; num <= 9; num++) {
+              if (cancelRef.current) return false;
+              if (isValid(grid, r, c, num)) {
+                grid[r][c] = num;
+                setActiveCell({ row: r, col: c });
+                setBoard(cloneBoard(grid));
+                await sleep(speedRef.current);
