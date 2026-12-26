@@ -229,3 +229,22 @@ export default function App() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [updateCell, isVisualizing]);
+
+  return (
+    <div className="min-h-screen bg-slate-50 py-6 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto">
+        <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+              Sudoku Solver
+            </h1>
+            <p className="text-sm text-slate-500">
+              Interactive 9x9 Sudoku with Backtracking Auto-Solver &amp; Visualizer
+            </p>
+          </div>
+          <div className="flex items-center gap-3 self-start sm:self-auto">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 shadow-sm">
+              Mistakes: <span className="ml-1 text-red-600">{mistakes}</span>
+            </span>
+          </div>
+        </header>
