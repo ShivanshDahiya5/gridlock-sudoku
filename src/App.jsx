@@ -178,3 +178,12 @@ export default function App() {
       }
       return true;
     }
+
+    const solved = await solveVisual(working);
+    setIsVisualizing(false);
+    setActiveCell(null);
+
+    if (!cancelRef.current && !solved) {
+      setStatusMessage('No valid solution exists for this board.');
+    }
+  };
