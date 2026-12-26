@@ -209,3 +209,19 @@ export default function App() {
         updateCell(EMPTY_CELL);
         return;
       }
+
+      if (
+        ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)
+      ) {
+        e.preventDefault();
+        setSelectedCell((prev) => {
+          const current = prev || { row: 0, col: 0 };
+          let { row, col } = current;
+          if (e.key === 'ArrowUp') row = (row + 8) % 9;
+          if (e.key === 'ArrowDown') row = (row + 1) % 9;
+          if (e.key === 'ArrowLeft') col = (col + 8) % 9;
+          if (e.key === 'ArrowRight') col = (col + 1) % 9;
+          return { row, col };
+        });
+      }
+    };
