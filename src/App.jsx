@@ -248,3 +248,10 @@ export default function App() {
             </span>
           </div>
         </header>
+
+        {isSolved && (
+          <div className="mb-5 flex items-center gap-2.5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium">
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            <span>Puzzle solved! Great job.</span>
+          </div>
+        )}
