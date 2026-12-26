@@ -203,3 +203,9 @@ export default function App() {
         updateCell(Number(e.key));
         return;
       }
+
+      if (e.key === 'Backspace' || e.key === 'Delete') {
+        e.preventDefault();
+        updateCell(EMPTY_CELL);
+        return;
+      }
