@@ -187,3 +187,9 @@ export default function App() {
       setStatusMessage('No valid solution exists for this board.');
     }
   };
+
+  const handleStopVisualize = () => {
+    cancelRef.current = true;
+    setIsVisualizing(false);
+    setActiveCell(null);
+  };
