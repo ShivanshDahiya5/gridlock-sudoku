@@ -193,3 +193,13 @@ export default function App() {
     setIsVisualizing(false);
     setActiveCell(null);
   };
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (isVisualizing) return;
+
+      if (e.key >= '1' && e.key <= '9') {
+        e.preventDefault();
+        updateCell(Number(e.key));
+        return;
+      }
